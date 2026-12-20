@@ -482,6 +482,7 @@ pub async fn client_process<W: AsyncWrite + Unpin, R: AsyncRead + Unpin>(
             ) => {
                 // We have to trigger a bind first in case we have a mapping.
                 let lbr = LdapBindRequest {
+                    version: 3,
                     dn: "".to_string(),
                     cred: LdapBindCred::Simple("".to_string()),
                 };
