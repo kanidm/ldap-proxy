@@ -246,6 +246,7 @@ async fn setup(opt: &Opt) {
         return;
     };
 
+    #[allow(deprecated)]
     let tls_config = ClientConfig::builder()
         .with_root_certificates(root_cert_store)
         .with_no_client_auth();
@@ -313,6 +314,7 @@ async fn setup(opt: &Opt) {
         }
     };
 
+    #[allow(deprecated)]
     let tls_config = match ServerConfig::builder()
         .with_no_client_auth()
         .with_single_cert(tls_chain, tls_key)
